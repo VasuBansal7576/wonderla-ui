@@ -1,88 +1,214 @@
+/* 🌟 Floating Wonderla-style Header */
 .header {
-  background-color: #3b1ec5;
-  color: white;
-  width: 100%;
-  height: 75px;
-  display: flex;
-  align-items: center;
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  z-index: 999;
+  background-color: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  display: flex;
+  justify-content: center;
+  backdrop-filter: blur(8px);
 }
 
+.header.scrolled {
+  top: 5px;
+  width: 95%;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* MAIN CONTAINER */
 .header-container {
-  width: 90%;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 14px 40px;
+  transition: all 0.3s ease;
 }
 
-
-.logo img {
-  height: 48px;
+/* === 🟡 WONDERLA LOGO === */
+.wonderla-logo {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
   cursor: pointer;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  animation: floatLogo 0.8s ease-out;
 }
 
+.wonderla-logo:hover {
+  transform: translateY(-2px) scale(1.05);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
 
+@keyframes floatLogo {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* NAV LINKS */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 28px;
 }
 
 .nav-links a {
-  color: white;
-  font-weight: 500;
+  color: #002147;
   text-decoration: none;
+  font-weight: 500;
   font-size: 15px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  transition: 0.3s;
+  gap: 6px;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover {
-  color: #ffea00;
-  transform: scale(1.05);
-}
-
-.nav-icon {
-  font-size: 16px;
-}
-
-.right-side {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-.book-btn {
-  background-color: #ffea00;
-  color: #2d006e;
-  font-weight: 700;
-  border: none;
-  padding: 10px 22px;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.book-btn:hover {
-  background-color: #ffd000;
+  color: #ffcc00;
   transform: translateY(-2px);
 }
 
-.menu-icon {
-  font-size: 24px;
+/* RIGHT SIDE BUTTONS */
+.right-side {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  background: transparent;
+  border: 2px solid #002147;
+  color: #002147;
+  padding: 6px 14px;
+  border-radius: 25px;
+  font-weight: 600;
   cursor: pointer;
-  color: white;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #002147;
+  color: #ffffff;
+}
+
+/* BOOK BUTTON */
+.book-btn {
+  background-color: #ffed00;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  color: #002147;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 rgba(255, 237, 0, 0);
+}
+
+.book-btn:hover {
+  background-color: #fff200;
+  box-shadow: 0 0 15px rgba(255, 237, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+/* MENU ICON */
+.menu-icon {
+  font-size: 22px;
+  color: #002147;
+  margin-left: 5px;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .menu-icon:hover {
-  color: #ffea00;
-  transform: scale(1.1);
+  color: #ffcc00;
+}
+
+/* === 🌈 HEADER DROPDOWNS === */
+.nav-item {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  animation: fadeIn 0.25s ease-in-out;
+  z-index: 3000;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #002147;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.dropdown-item:hover {
+  background: #f8f9ff;
+  color: #ffcc00;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header {
+  overflow: visible;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .header-container {
+    padding: 10px 25px;
+  }
 }

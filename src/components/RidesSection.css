@@ -1,207 +1,165 @@
-
+/* 🧭 Overall Section */
 .rides-section {
   display: flex;
-  background-color: #05163f;
-  color: #fff;
-  padding: 40px 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background-color: #081032;
+  color: white;
   position: relative;
-  overflow-x: hidden;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 120px 20px 100px 0; /* no left padding */
 }
 
-.category-sidebar {
-  position: sticky;
-  top: 0;
-  left: 0;
-  width: 260px;
-  background-color: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0;
-}
-
-.outer-arc,
-.inner-arc {
-  position: absolute;
-  border: 10px solid #7b2ff7;
-  border-radius: 50%;
-  left: -150px;
-}
-
-.outer-arc {
-  width: 400px;
-  height: 400px;
-  top: 100px;
-  border-color: rgba(123, 47, 247, 0.5);
-}
-
-.inner-arc {
-  width: 300px;
-  height: 300px;
-  top: 150px;
-  border-color: rgba(217, 70, 239, 0.7);
-}
-
-.category-list {
-  z-index: 2;
-  margin-top: 120px;
-}
-
-.category-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 30px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.icon-circle {
-  background-color: #0d2750;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.icon-circle img {
-  width: 30px;
-  height: 30px;
-}
-
-.category-item.active .icon-circle {
-  background-color: #ffeb00;
-  box-shadow: 0 0 15px #ffeb00;
-}
-
-.category-text p {
-  font-weight: 600;
-  color: #fff;
-}
-
-.category-count {
-  background: #7b2ff7;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-}
-
-
+/* 📦 Rides Content (shift right to clear sidebar) */
 .rides-content {
   flex: 1;
-  padding: 80px 40px 40px; 
-  overflow: hidden;
-}
-
-.rides-heading {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 40px; 
-}
-
-.rides-carousel {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding-bottom: 20px;
-}
-
-.ride-card {
-  background-color: #0b1d46;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  width: 280px;
-  min-width: 280px;
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  max-width: 1400px;
+  margin-left: 280px; /* space for sidebar */
+  margin-right: auto;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 40px;
+}
+
+/* 🎢 Rides Container */
+.rides-container {
+  display: flex;
+  justify-content: flex-start;
+  gap: 30px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 30px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* 🔘 Scrollbar Styling */
+.rides-container::-webkit-scrollbar {
+  height: 8px;
+}
+.rides-container::-webkit-scrollbar-track {
+  background: #13214d;
+  border-radius: 10px;
+}
+.rides-container::-webkit-scrollbar-thumb {
+  background: #7d61d1;
+  border-radius: 10px;
+}
+
+/* 🎠 Ride Cards */
+.ride-card {
+  flex: 0 0 260px;
+  background: #13214d;
+  border-radius: 16px;
+  color: white;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   overflow: hidden;
-  transition: transform 0.3s ease;
-  height: auto;
 }
 
 .ride-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
-.ride-image {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-}
-
-.ride-card-content {
-  padding: 16px;
+/* Card Header */
+.ride-header {
+  height: 100px;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  flex-grow: 1;
-  height: auto;
-}
-
-.ride-card-content h3 {
-  font-size: 1.1rem;
+  justify-content: center;
+  align-items: center;
+  color: white;
   font-weight: bold;
-  color: #fff;
-  margin-bottom: 4px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
+  font-size: 20px;
 }
 
-.ride-location {
-  color: #a8b6d9;
-  font-size: 0.85rem;
-  margin-bottom: 8px;
+/* Card Info */
+.ride-info {
+  padding: 20px;
+  text-align: left;
 }
 
-.ride-description {
-  font-size: 0.9rem;
-  color: #cfd9e6;
-  line-height: 1.5;
-  margin-bottom: 12px;
-  overflow: visible;
-  word-wrap: break-word;
+.ride-info h4 {
+  margin: 0 0 5px;
+  font-size: 16px;
 }
 
+.ride-info .location {
+  font-size: 13px;
+  font-weight: 500;
+  color: #cfd9f0;
+}
 
+.ride-info .desc {
+  font-size: 13px;
+  color: #e5e9ff;
+  margin: 10px 0 20px 0;
+}
+
+/* Ride Button */
 .ride-btn {
-  background-color: #ffeb00;
-  color: #000;
-  border: none;
-  border-radius: 6px;
+  display: inline-block;
+  background: #ffed00;
+  color: #002147;
   padding: 8px 16px;
+  border-radius: 8px;
   font-weight: 600;
-  cursor: pointer;
-  align-self: flex-start;
-  transition: 0.3s;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 10px;
 }
 
 .ride-btn:hover {
-  background-color: #ffd500;
+  background: #fff200;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(255, 237, 0, 0.4);
 }
 
-.explore-btn-wrapper {
-  text-align: center;
-  margin-top: 20px;
+/* 🚀 Explore Button */
+.explore-wrapper {
+  margin-top: 30px;
 }
 
 .explore-btn {
-  background-color: #ffeb00;
-  color: #000;
-  border: none;
-  border-radius: 25px;
-  padding: 12px 28px;
+  background-color: #ffed00;
+  color: #002147;
   font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s ease;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
 }
 
 .explore-btn:hover {
-  background-color: #ffd500;
+  background-color: #fff200;
+  box-shadow: 0 0 20px rgba(255, 237, 0, 0.6);
+  transform: translateY(-3px);
+}
+
+/* 📱 Responsive */
+@media (max-width: 1024px) {
+  .rides-section {
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+  }
+
+  .rides-content {
+    margin-left: 0;
+  }
+
+  .rides-container {
+    width: 90%;
+  }
 }
